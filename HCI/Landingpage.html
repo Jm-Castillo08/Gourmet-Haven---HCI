@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gourmet Haven | Premium Catering + Packages</title>
+    <link rel="stylesheet" href="Landingpage.css">
+    <style>
+        /* Additional refinements for packages and seamless integration */
+        .package-badge {
+            background: linear-gradient(135deg, #e4a022, #c97e1a);
+            color: #1f1b0e;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .original-price {
+            text-decoration: line-through;
+            color: #aa9b78;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .discount-tag {
+            background: #c97e1a55;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: #ffdf8c;
+        }
+        .food-card .price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .package-savings {
+            font-size: 0.75rem;
+            color: #f5bc5c;
+            background: #2a2418;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .menu-cards {
+            gap: 28px;
+        }
+        /* history pre styling */
+        pre {
+            font-family: 'Inter', monospace;
+            font-size: 0.8rem;
+            color: #f0e2c5;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav-chan">
+    <div class="logo">🍽️ Gourmet Haven</div>
+    <div class="burger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <a onclick="scrollToHome()">🏠 Home</a>
+        <a onclick="scrollToAbout()">📖 About</a>
+        <a onclick="scrollToMenu()">✨ Menu</a>
+    </div>
+</nav>
+
+<!-- HERO / LANDING SECTION -->
+<section class="hero" id="homeSection">
+    <img class="hero-bg" src="https://otbcatering.co.za/wp-content/uploads/2023/09/buffet-food-catering-food-party-restaurant-mini-canapes-snacks-appetizers-made-by-aiartificial-intelligence_41969-11904.jpg" alt="catering spread">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Gourmet Haven Catering</h1>
+        <p>Exquisite flavors, crafted for your special moments</p>
+        <a href="order.html" class="order-now-btn">✨ Order Now ✨</a>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="aboutSection">
+    <div class="section-title"><span>✦ Our Culinary Story ✦</span></div>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>Founded with a passion for authentic Filipino feast & modern elegance, Gourmet Haven brings together time-honored recipes and premium ingredients. Every platter is curated by master chefs who believe that food is love served warm.</p>
+            <p>From intimate gatherings to grand celebrations, our catering transforms moments into memories. We prioritize fresh produce, traditional cooking methods, and an unforgettable taste that speaks heritage.</p>
+            <p><strong>📍 CDO's premium catering service — we deliver excellence.</strong></p>
+        </div>
+        <div class="about-img">
+            <img src="https://images.pexels.com/photos/4394612/pexels-photo-4394612.jpeg?auto=compress&cs=tinysrgb&w=600" alt="chef preparing gourmet food">
+        </div>
+    </div>
+</section>
+
+<!-- MENU SECTION - Includes signature dishes + NEW PACKAGE ITEMS (discounted bundles) -->
+<section class="section" id="menuSection">
+    <div class="section-title"><span>🍛 Our Signature Menu & Bundles</span></div>
+    
+    <div class="menu-cards" id="menuCardsContainer">
+        <!-- Dynamic cards: regular dishes + packages will be injected here -->
+    </div>
+    
+    <div class="order-redirect">
+        <p>Ready to place your order?</p>
+        <a href="order.html" class="redirect-order-btn">📝 Go to Order Page →</a>
+    </div>
+    
+    <footer>✨ Freshly prepared • Authentic recipes • Premium service ✨</footer>
+</section>
+
+<script>
+    // ========================
+    // 1. ORIGINAL FOOD DATA (Regular Dishes)
+    // ========================
+    const food_names = ["Chicken Adobo Platter", "Lechon Kawali", "Fried Rice Bilao", "Mixed Vegetables", "Fruit Salad Bowl"];
+    const food_prices = [499, 299, 149, 99, 119];
+    
+    // Fixed dish images for regular items
+    const dishImages = [
+        "https://recipetineats.com/wp-content/uploads/2015/02/Filipino-Chicken-Adobo_6.jpg",
+        "https://almostnordic.com/wp-content/uploads/2022/09/lechon-kawali-recipe.jpg",
+        "https://cdn.shopify.com/s/files/1/0557/5390/0228/products/inasal-rice_1024x1024.png?v=1659108234",
+        "https://kalabashcuisine.com/wp-content/uploads/2022/10/mixed-vegetables.jpg",
+        "https://www.shelovesbiscotti.com/wp-content/uploads/2020/06/Healthy-Fruit-Salad-Recipe-5.jpg"
+    ];
+    
+    const descriptions = [
+        "Tender chicken marinated in soy, vinegar, and garlic, slow-cooked to perfection. A classic Filipino comfort food.",
+        "Crispy deep-fried pork belly with golden crackling, served with signature liver sauce. Crunchy on the outside, juicy inside.",
+        "Garlicky fried rice mixed with scrambled eggs and green peas, perfect for sharing. Aromatic and flavorful.",
+        "Fresh seasonal vegetables stir-fried in savory oyster sauce with tofu. Healthy and delicious.",
+        "Assorted fresh fruits with creamy coconut dressing and cheese toppings. A refreshing end to your feast."
+    ];
+    
+    // ========================
+    // 2. NEW PACKAGE ITEMS (Discounted Bundles)
+    // ========================
+    // Package data structure:
+    // name, sellingPrice, regularPrice, description, image, tags, savingsNote
+    const packagesData = [
+        {
+            name: "🎉 Family Fiesta Bundle",
+            sellingPrice: 1599,
+            regularPrice: 1694,
+            description: "Ultimate feast for the whole family! Includes Chicken Adobo Platter, Lechon Kawali, Fried Rice Bilao, Mixed Vegetables, and Fruit Salad Bowl. Perfect for celebrations.",
+            image: "https://tse4.mm.bing.net/th/id/OIP.Op8uepLHhcc0hxJrs0YPagHaEJ?pid=Api&P=0&h=180",
+            tags: ["⭐ Bundle", "Save ₱95", "Family Size"]
+        },
+        {
+            name: "🍚 Kawali Rice Combo",
+            sellingPrice: 499,
+            regularPrice: 567,
+            description: "Crispy Lechon Kawali paired with aromatic Fried Rice Bilao. A hearty combo for lunch or dinner, packed with flavor and crunch.",
+            image: "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=600",
+            tags: ["🔥 Best Deal", "Save ₱68"]
+        },
+        {
+            name: "🥗 Vegetarian Delight",
+            sellingPrice: 399,
+            regularPrice: 466,
+            description: "Wholesome veggie feast: Mixed Vegetables stir-fry + refreshing Fruit Salad Bowl. Light, nutritious, and satisfying.",
+            image: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600",
+            tags: ["🌱 Veggie", "Save ₱67", "Healthy"]
+        }
+    ];
+    
+    // Helper to render both regular dishes + packages in one unified menu section
+    function renderCompleteMenu() {
+        const container = document.getElementById('menuCardsContainer');
+        if (!container) return;
+        
+        let allCardsHtml = '';
+        
+        // --- Render Regular Dishes (original 5 items) ---
+        for (let i = 0; i < food_names.length; i++) {
+            allCardsHtml += `
+                <div class="food-card">
+                    <div class="food-image-container">
+                        <img class="food-dish-img" src="${dishImages[i]}" alt="${food_names[i]}" onerror="this.src='https://placehold.co/300x200?text=🍽️+Image+Not+Found'">
+                    </div>
+                    <h3>${food_names[i]}</h3>
+                    <div class="price">₱${food_prices[i].toLocaleString()}</div>
+                    <div class="menu-description">${descriptions[i]}</div>
+                    <div class="dish-tags">
+                        <span class="tag">⭐ Premium</span>
+                        <span class="tag">🔥 Best Seller</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // --- Render Package Items (3 bundles with discounted selling price) ---
+        for (let pkg of packagesData) {
+            const savings = pkg.regularPrice - pkg.sellingPrice;
+            allCardsHtml += `
+                <div class="food-card" style="border: 1px solid #f5bc5c; background: rgba(30, 27, 18, 0.95);">
+                    <div class="package-badge">🎁 SPECIAL BUNDLE</div>
+                    <div class="food-image-container">
+                        <img class="food-dish-img" src="${pkg.image}" alt="${pkg.name}" onerror="this.src='https://placehold.co/300x200?text=🍱+Bundle'">
+                    </div>
+                    <h3>${pkg.name}</h3>
+                    <div class="price">
+                        <span class="original-price">₱${pkg.regularPrice.toLocaleString()}</span>
+                        <span>₱${pkg.sellingPrice.toLocaleString()}</span>
+                        <span class="discount-tag">−₱${savings}</span>
+                    </div>
+                    <div class="menu-description">${pkg.description}</div>
+                    <div class="dish-tags">
+                        ${pkg.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="package-savings" style="margin-top: 8px;">✨ Save ₱${savings} instantly!</div>
+                </div>
+            `;
+        }
+        
+        container.innerHTML = allCardsHtml;
+    }
+    
+    // Scroll functions (existing)
+    function scrollToHome() {
+        document.getElementById('homeSection').scrollIntoView({ behavior: 'smooth' });
+        closeMobileMenu();
+    }
+    
+    function scrollToAbout() {
+        document.getElementById('aboutSection').scrollIntoView({ behavior: 'smooth' });
+        closeMobileMenu();
+    }
+    
+    function scrollToMenu() {
+        document.getElementById('menuSection').scrollIntoView({ behavior: 'smooth' });
+        closeMobileMenu();
+    }
+    
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+        const burger = document.querySelector('.burger');
+        const lines = document.querySelectorAll('.burger div');
+        if (navLinks.classList.contains('active')) {
+            if (lines.length === 3) {
+                lines[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
+                lines[1].style.opacity = '0';
+                lines[2].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+            }
+        } else {
+            lines.forEach(l => { l.style.transform = ''; l.style.opacity = '1'; });
+        }
+    }
+    
+    function closeMobileMenu() {
+        const navLinks = document.getElementById('navLinks');
+        if (navLinks.classList.contains('active')) {
+            navLinks.classList.remove('active');
+            const lines = document.querySelectorAll('.burger div');
+            lines.forEach(l => { l.style.transform = ''; l.style.opacity = '1'; });
+        }
+    }
+    
+    // Make globally accessible for navigation
+    window.scrollToMenu = scrollToMenu;
+    window.scrollToAbout = scrollToAbout;
+    window.scrollToHome = scrollToHome;
+    window.toggleMenu = toggleMenu;
+    
+    // Initialize full menu (regular dishes + packages)
+    renderCompleteMenu();
+</script>
+</body>
+</html>
